@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 网络权限 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- 允许明文 HTTP（开发环境访问本地/Railway 后端） -->
+    <application
+        android:name=".OrderApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="点菜系统"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.OrderSystem"
+        android:usesCleartextTraffic="true">
+
+        <!-- 启动页：MainActivity 作为路由入口 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 服务器配置（首次启动） -->
+        <activity android:name=".ui.auth.ServerConfigActivity" />
+
+        <!-- 登录 -->
+        <activity android:name=".ui.auth.LoginActivity" />
+
+        <!-- 注册 -->
+        <activity android:name=".ui.auth.RegisterActivity" />
+
+        <!-- 顾客主界面 -->
+        <activity android:name=".ui.customer.CustomerMainActivity" />
+
+        <!-- 厨师主界面 -->
+        <activity android:name=".ui.chef.ChefMainActivity" />
+    </application>
+</manifest>
