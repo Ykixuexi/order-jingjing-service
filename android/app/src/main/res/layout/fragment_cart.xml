@@ -2,48 +2,76 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/canvas">
 
     <TextView
         android:id="@+id/tvEmpty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="购物车空空如也 🛒"
-        android:textSize="18sp"
+        android:text="购物车是空的\n去菜单逛逛吧"
+        android:textSize="17sp"
+        android:textColor="@color/ink_soft"
         android:gravity="center"
-        android:layout_marginTop="48dp"
+        android:padding="48dp"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCart"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="8dp" />
+        android:layout_weight="1" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="16dp"
-        android:gravity="center_vertical"
-        android:elevation="4dp"
-        android:background="@android:color/white">
+        android:orientation="vertical"
+        android:padding="17dp"
+        android:background="@color/canvas_parchment">
 
-        <TextView
-            android:id="@+id/tvTotalPrice"
-            android:layout_width="0dp"
+        <EditText
+            android:id="@+id/etNote"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="备注（忌口、口味偏好等）"
+            android:textSize="14sp"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/ink_soft"
+            android:background="@drawable/apple_input_bg"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginBottom="12dp"
+            android:maxLines="2"
+            android:inputType="text" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="合计: ¥0.00"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <Button
-            android:id="@+id/btnSubmit"
-            android:layout_width="120dp"
-            android:layout_height="44dp"
-            android:text="提交订单"
-            android:enabled="false" />
+            <TextView
+                android:id="@+id/tvTotalPrice"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="合计  ¥0.00"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink"
+                android:letterSpacing="-0.02" />
+
+            <TextView
+                android:id="@+id/btnSubmit"
+                android:layout_width="140dp"
+                android:layout_height="48dp"
+                android:text="提交订单"
+                android:textSize="17sp"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/apple_btn_primary"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

@@ -41,6 +41,10 @@ class ChefMainActivity : AppCompatActivity() {
             loadFragment(OrderManageFragment())
         }
 
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 100)
+        }
+
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 binding.bottomNav.menu.getItem(0).itemId -> loadFragment(DishManageFragment())
@@ -53,6 +57,7 @@ class ChefMainActivity : AppCompatActivity() {
         binding.toolbar.setOnMenuItemClickListener { menuItem ->
             if (menuItem.itemId == com.example.ordersystem.R.id.action_logout) {
                 WebSocketClient.getInstance().disconnect()
+                com.example.ordersystem.service.WebSocketService.stop(this)
                 authViewModel.logout()
                 startActivity(Intent(this, LoginActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -64,6 +69,7 @@ class ChefMainActivity : AppCompatActivity() {
 
         // ═══════════════ WebSocket 实时通知 ═══════════════
         setupWebSocket()
+        try { com.example.ordersystem.service.WebSocketService.start(this) } catch (_: Exception) {}
 
         // 监听新订单弹窗
         orderViewModel.newOrder.observe(this) { order ->
@@ -82,6 +88,7 @@ class ChefMainActivity : AppCompatActivity() {
 
         wsClient.onConnected = {
             runOnUiThread {
+                orderViewModel.loadOrders()
                 Toast.makeText(this, "实时通知已连接", Toast.LENGTH_SHORT).show()
             }
         }
@@ -93,6 +100,10 @@ class ChefMainActivity : AppCompatActivity() {
                     val orderObj = json.getAsJsonObject("order")
                     val order = Gson().fromJson(orderObj, OrderDto::class.java)
                     orderViewModel.onNewOrderReceived(order)
+                    val items = order.items.joinToString("、") { "${it.name}×${it.quantity}" }
+                    com.example.ordersystem.util.NotificationHelper.notifyNewOrder(
+                        applicationContext, order.id, items, order.totalPrice, order.note
+                    )
                 } catch (e: Exception) {
                     // 解析失败时直接刷新列表
                     orderViewModel.loadOrders()
@@ -115,12 +126,9 @@ class ChefMainActivity : AppCompatActivity() {
     private fun showNewOrderDialog(order: OrderDto) {
         val items = order.items.joinToString("\n") { "  ${it.name} ×${it.quantity} — ¥${it.price}" }
         AlertDialog.Builder(this)
-            .setTitle("🔔 新订单 #${order.id}")
+            .setTitle("新订单 #${order.id}")
             .setMessage("菜品:\n$items\n\n合计: ¥${order.totalPrice}")
             .setPositiveButton("知道了") { dialog, _ -> dialog.dismiss() }
-            .setNegativeButton("标记完成") { _, _ ->
-                orderViewModel.updateStatus(order.id, "completed")
-            }
             .show()
     }
 
@@ -132,9 +140,6 @@ class ChefMainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        // 离开时断开 WebSocket（如果完全退出 App）
-        if (isFinishing) {
-            WebSocketClient.getInstance().disconnect()
-        }
+        // 登出时已手动断开，这里不重复操作
     }
 }

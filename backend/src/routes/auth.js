@@ -14,8 +14,9 @@ router.post('/register', async (req, res, next) => {
     if (!username || !password) {
       return fail(res, '用户名和密码不能为空', 400);
     }
-    if (!['customer', 'chef'].includes(role)) {
-      return fail(res, '角色只能是 customer 或 chef', 400);
+    // 仅允许注册顾客，厨师为预设账号
+    if (role !== 'customer') {
+      return fail(res, '注册仅支持顾客角色', 400);
     }
     if (username.length < 3 || username.length > 50) {
       return fail(res, '用户名长度 3-50 字符', 400);

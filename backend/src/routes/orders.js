@@ -6,8 +6,10 @@ const { success, fail } = require('../utils/response');
 
 // 获取 WebSocket 广播函数（由 index.js 注入）
 let broadcastNewOrder = null;
-function setBroadcast(fn) {
-  broadcastNewOrder = fn;
+let broadcastOrderStatus = null;
+function setBroadcast(newOrderFn, statusFn) {
+  broadcastNewOrder = newOrderFn;
+  broadcastOrderStatus = statusFn;
 }
 
 // ==================== POST /api/orders ====================
@@ -18,7 +20,7 @@ router.post('/', authRequired, async (req, res, next) => {
       return fail(res, '仅顾客可下单', 403);
     }
 
-    const { items } = req.body;  // [{dishId, quantity}]
+    const { items, note } = req.body;  // [{dishId, quantity}] + note
     if (!items || !Array.isArray(items) || items.length === 0) {
       return fail(res, '订单菜品不能为空', 400);
     }
@@ -46,7 +48,7 @@ router.post('/', authRequired, async (req, res, next) => {
     }
 
     // 写入 MySQL
-    const order = await Order.create(req.user.id, orderItems, totalPrice);
+    const order = await Order.create(req.user.id, orderItems, totalPrice, note || '');
     const fullOrder = await Order.findById(order.id);
 
     // 通过 WebSocket 通知厨师端
@@ -104,6 +106,10 @@ router.patch('/:id/status', authRequired, chefOnly, async (req, res, next) => {
     const order = await Order.updateStatus(req.params.id, status);
     if (!order) {
       return fail(res, '订单不存在', 404);
+    }
+    // 通知顾客和厨师
+    if (broadcastOrderStatus) {
+      broadcastOrderStatus(order, order.userId);
     }
     return success(res, order, '订单状态已更新');
   } catch (err) {

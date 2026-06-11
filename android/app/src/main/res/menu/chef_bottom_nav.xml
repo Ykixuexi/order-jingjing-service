@@ -2,10 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_dishes"
-        android:title="🍽️ 菜品"
+        android:title="菜品"
         android:icon="@android:drawable/ic_menu_sort_by_size" />
     <item
         android:id="@+id/nav_chef_orders"
-        android:title="📋 订单"
+        android:title="订单"
         android:icon="@android:drawable/ic_menu_recent_history" />
 </menu>

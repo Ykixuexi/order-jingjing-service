@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.ordersystem.data.remote.dto.OrderDto
 import com.example.ordersystem.databinding.FragmentOrderManageBinding
+import com.example.ordersystem.viewmodel.ChefOrderViewModel
 
 /**
  * 订单管理 Fragment — 厨师查看全部订单 + 修改状态
@@ -86,9 +87,9 @@ class ChefOrderAdapter(
         val tvOrderId: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvChefOrderId)
         val tvStatus: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvChefOrderStatus)
         val tvItems: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvChefOrderItems)
+        val tvNote: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvChefOrderNote)
         val tvTotal: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvChefOrderTotal)
-        val btnComplete: android.widget.Button = view.findViewById(com.example.ordersystem.R.id.btnCompleteOrder)
-        val btnReset: android.widget.Button = view.findViewById(com.example.ordersystem.R.id.btnResetOrder)
+        val btnComplete: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.btnCompleteOrder)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -100,18 +101,21 @@ class ChefOrderAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         val order = items[position]
         holder.tvOrderId.text = "订单 #${order.id}"
-        holder.tvStatus.text = if (order.status == "pending") "⏳ 待处理" else "✅ 已完成"
+        holder.tvStatus.text = if (order.status == "pending") "待处理" else "已完成"
         holder.tvStatus.setTextColor(
             if (order.status == "pending") Color.parseColor("#FF6B35") else Color.parseColor("#4CAF50")
         )
         holder.tvItems.text = order.items.joinToString("\n") { "  ${it.name} ×${it.quantity}" }
         holder.tvTotal.text = "¥${order.totalPrice}"
+        if (order.note.isNotEmpty()) {
+            holder.tvNote.text = "备注: ${order.note}"
+            holder.tvNote.visibility = View.VISIBLE
+        } else {
+            holder.tvNote.visibility = View.GONE
+        }
 
         holder.btnComplete.visibility = if (order.status == "pending") View.VISIBLE else View.GONE
-        holder.btnReset.visibility = if (order.status == "completed") View.VISIBLE else View.GONE
-
         holder.btnComplete.setOnClickListener { onComplete(order) }
-        holder.btnReset.setOnClickListener { onReset(order) }
     }
 
     override fun getItemCount() = items.size

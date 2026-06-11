@@ -10,6 +10,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.ordersystem.data.remote.dto.DishDto
 import com.example.ordersystem.databinding.FragmentMenuBinding
+import com.example.ordersystem.viewmodel.MenuViewModel
+import com.example.ordersystem.viewmodel.CartViewModel
 
 /**
  * 菜单 Fragment — 顾客浏览菜品、添加到购物车
@@ -41,7 +43,10 @@ class MenuFragment : Fragment() {
 
         // RecyclerView
         adapter = DishAdapter(
-            onAddClick = { dish -> cartViewModel.addToCart(dish) }
+            onAddClick = { dish ->
+                cartViewModel.addToCart(dish)
+                Toast.makeText(requireContext(), "已加入购物车", Toast.LENGTH_SHORT).show()
+            }
         )
         binding.rvDishes.layoutManager = LinearLayoutManager(requireContext())
         binding.rvDishes.adapter = adapter
@@ -88,10 +93,11 @@ class DishAdapter(
     }
 
     class VH(view: View) : androidx.recyclerview.widget.RecyclerView.ViewHolder(view) {
+        val ivImage: android.widget.ImageView = view.findViewById(com.example.ordersystem.R.id.ivDishImage)
         val tvName: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvDishName)
         val tvPrice: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvDishPrice)
         val tvDesc: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvDishDesc)
-        val btnAdd: android.widget.Button = view.findViewById(com.example.ordersystem.R.id.btnAddToCart)
+        val btnAdd: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.btnAddToCart)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -106,6 +112,12 @@ class DishAdapter(
         holder.tvPrice.text = "¥${dish.price}"
         holder.tvDesc.text = dish.description
         holder.btnAdd.setOnClickListener { onAddClick(dish) }
+        if (dish.image.isNotEmpty()) {
+            com.bumptech.glide.Glide.with(holder.ivImage.context)
+                .load(com.example.ordersystem.data.remote.ServerConfig.getBaseUrl().trimEnd('/') + dish.image)
+                .placeholder(com.example.ordersystem.R.drawable.dish_placeholder)
+                .into(holder.ivImage)
+        }
     }
 
     override fun getItemCount() = items.size

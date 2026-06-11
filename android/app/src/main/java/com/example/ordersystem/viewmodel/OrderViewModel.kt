@@ -10,9 +10,6 @@ import com.example.ordersystem.data.remote.dto.OrderDto
 import com.example.ordersystem.data.repository.OrderRepository
 import kotlinx.coroutines.launch
 
-/**
- * 订单 ViewModel — 顾客下单 + 查看订单
- */
 class OrderViewModel(application: Application) : AndroidViewModel(application) {
 
     private val orderDao = AppDatabase.getInstance(application).orderDao()
@@ -21,8 +18,8 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
     private val _orders = MutableLiveData<List<OrderDto>>()
     val orders: LiveData<List<OrderDto>> = _orders
 
-    private val _createResult = MutableLiveData<Result<OrderDto>>()
-    val createResult: LiveData<Result<OrderDto>> = _createResult
+    private val _createResult = MutableLiveData<OneTimeEvent<OrderDto?>>()
+    val createResult: LiveData<OneTimeEvent<OrderDto?>> = _createResult
 
     private val _loading = MutableLiveData(false)
     val loading: LiveData<Boolean> = _loading
@@ -30,20 +27,18 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> = _error
 
-    /**
-     * 下单
-     */
-    fun createOrder(items: List<Pair<String, Int>>) {
+    fun createOrder(items: List<Pair<String, Int>>, note: String = "") {
         viewModelScope.launch {
             _loading.value = true
-            _createResult.value = repository.createOrder(items)
+            val result = repository.createOrder(items, note)
+            result.fold(
+                onSuccess = { _createResult.value = OneTimeEvent(it) },
+                onFailure = { _error.value = it.message; _createResult.value = OneTimeEvent(null) }
+            )
             _loading.value = false
         }
     }
 
-    /**
-     * 加载订单列表
-     */
     fun loadOrders() {
         viewModelScope.launch {
             _loading.value = true
@@ -55,5 +50,14 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
             )
             _loading.value = false
         }
+    }
+}
+
+class OneTimeEvent<T>(private val value: T) {
+    private var consumed = false
+    fun consume(): T? {
+        if (consumed) return null
+        consumed = true
+        return value
     }
 }

@@ -1,64 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    app:cardElevation="2dp"
-    app:cardCornerRadius="8dp">
+    android:orientation="horizontal"
+    android:padding="17dp"
+    android:gravity="center_vertical"
+    android:background="@color/canvas">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="12dp"
-        android:gravity="center_vertical">
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvChefDishName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="菜品名"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvChefDishPrice"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="¥0.00"
-                android:textSize="14sp"
-                android:textColor="#FF6B35" />
-
-            <TextView
-                android:id="@+id/tvChefDishStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="✅ 上架中"
-                android:textSize="12sp"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btnToggleDish"
-            android:layout_width="60dp"
-            android:layout_height="32dp"
-            android:text="下架"
-            android:textSize="11sp"
-            android:layout_marginEnd="4dp" />
-
-        <Button
-            android:id="@+id/btnEditDish"
-            android:layout_width="60dp"
-            android:layout_height="32dp"
-            android:text="编辑"
-            android:textSize="11sp"
-            android:backgroundTint="#004E89" />
+    <ImageView android:id="@+id/ivChefDishImage" android:layout_width="60dp" android:layout_height="60dp" android:scaleType="centerCrop" android:layout_marginEnd="12dp" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/tvChefDishName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/ink" android:letterSpacing="-0.02" />
+        <TextView android:id="@+id/tvChefDishPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="21sp" android:textStyle="bold" android:textColor="@color/ink" android:layout_marginTop="2dp" android:letterSpacing="-0.02" />
+        <TextView android:id="@+id/tvChefDishStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/ink_soft" android:layout_marginTop="4dp" />
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+
+    <TextView android:id="@+id/btnToggleDish" android:layout_width="60dp" android:layout_height="44dp" android:text="下架" android:textSize="14sp" android:textColor="@color/primary" android:gravity="center" android:background="@drawable/apple_btn_secondary" android:clickable="true" android:focusable="true" android:layout_marginEnd="8dp" />
+    <TextView android:id="@+id/btnEditDish" android:layout_width="60dp" android:layout_height="44dp" android:text="编辑" android:textSize="14sp" android:textColor="@color/primary" android:gravity="center" android:background="@drawable/apple_btn_secondary" android:clickable="true" android:focusable="true" />
+</LinearLayout>

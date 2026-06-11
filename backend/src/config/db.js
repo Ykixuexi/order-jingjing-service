@@ -62,6 +62,10 @@ async function initMysql() {
       INDEX idx_created_at (created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
   `);
+  // 添加 note 列（如果不存在）
+  try {
+    await pool.execute(`ALTER TABLE orders ADD COLUMN note VARCHAR(200) DEFAULT '' AFTER status`);
+  } catch (_) { /* 列已存在则忽略 */ }
   console.log('✅ MySQL 订单表就绪');
 }
 

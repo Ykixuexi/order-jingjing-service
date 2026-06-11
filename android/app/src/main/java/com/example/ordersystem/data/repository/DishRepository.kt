@@ -3,7 +3,10 @@ package com.example.ordersystem.data.repository
 import com.example.ordersystem.data.local.dao.DishDao
 import com.example.ordersystem.data.local.entity.CachedDish
 import com.example.ordersystem.data.remote.RetrofitClient
+import com.example.ordersystem.data.remote.dto.CreateDishRequest
 import com.example.ordersystem.data.remote.dto.DishDto
+import com.example.ordersystem.data.remote.dto.ImageUploadRequest
+import com.example.ordersystem.data.remote.dto.UpdateDishRequest
 
 /**
  * 菜品仓库 — 网络优先 + Room 本地缓存
@@ -44,6 +47,19 @@ class DishRepository(private val dishDao: DishDao) {
     /**
      * 新增菜品（厨师）
      */
+    suspend fun uploadImage(base64: String): Result<String> {
+        return try {
+            val response = api.uploadImage(ImageUploadRequest(base64))
+            if (response.isSuccessful && response.body()?.code == 0) {
+                Result.success(response.body()!!.data!!.url)
+            } else {
+                Result.failure(Exception(response.body()?.message ?: "上传失败"))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("网络错误: ${e.message}"))
+        }
+    }
+
     suspend fun createDish(
         name: String,
         price: Double,
@@ -51,13 +67,7 @@ class DishRepository(private val dishDao: DishDao) {
         description: String
     ): Result<DishDto> {
         return try {
-            val body = mapOf(
-                "name" to name,
-                "price" to price,
-                "image" to image,
-                "description" to description
-            )
-            val response = api.createDish(body)
+            val response = api.createDish(CreateDishRequest(name, price, image, description))
             if (response.isSuccessful && response.body()?.code == 0) {
                 Result.success(response.body()!!.data!!)
             } else {
@@ -80,14 +90,7 @@ class DishRepository(private val dishDao: DishDao) {
         available: Boolean
     ): Result<DishDto> {
         return try {
-            val body = mapOf(
-                "name" to name,
-                "price" to price,
-                "image" to image,
-                "description" to description,
-                "available" to available
-            )
-            val response = api.updateDish(id, body)
+            val response = api.updateDish(id, UpdateDishRequest(name, price, image, description, available))
             if (response.isSuccessful && response.body()?.code == 0) {
                 Result.success(response.body()!!.data!!)
             } else {

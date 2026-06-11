@@ -1,85 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    app:cardElevation="2dp"
-    app:cardCornerRadius="8dp">
+    android:orientation="vertical"
+    android:padding="17dp"
+    android:background="@color/canvas">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="12dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/tvChefOrderId"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="订单 #1"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvChefOrderStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="⏳ 待处理"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvChefOrderItems"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="菜品..."
-            android:textSize="13sp"
-            android:textColor="#666"
-            android:layout_marginTop="4dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="end"
-            android:layout_marginTop="4dp">
-
-            <TextView
-                android:id="@+id/tvChefOrderTotal"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="¥0.00"
-                android:textSize="16sp"
-                android:textColor="#FF6B35"
-                android:textStyle="bold"
-                android:gravity="center_vertical" />
-
-            <Button
-                android:id="@+id/btnResetOrder"
-                android:layout_width="80dp"
-                android:layout_height="32dp"
-                android:text="重置"
-                android:textSize="11sp"
-                android:backgroundTint="#FF9800"
-                android:layout_marginEnd="4dp"
-                android:visibility="gone" />
-
-            <Button
-                android:id="@+id/btnCompleteOrder"
-                android:layout_width="80dp"
-                android:layout_height="32dp"
-                android:text="完成"
-                android:textSize="11sp"
-                android:backgroundTint="#4CAF50" />
-        </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:id="@+id/tvChefOrderId" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/ink" android:letterSpacing="-0.02" />
+        <TextView android:id="@+id/tvChefOrderStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/ink_soft" />
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+    <TextView android:id="@+id/tvChefOrderItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/ink_soft" android:layout_marginTop="4dp" />
+    <TextView android:id="@+id/tvChefOrderNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/warning" android:layout_marginTop="4dp" android:visibility="gone" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="end" android:layout_marginTop="8dp">
+        <TextView android:id="@+id/tvChefOrderTotal" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="21sp" android:textStyle="bold" android:textColor="@color/ink" android:gravity="center_vertical" android:letterSpacing="-0.02" />
+        <TextView android:id="@+id/btnCompleteOrder" android:layout_width="72dp" android:layout_height="44dp" android:text="完成" android:textSize="14sp" android:textColor="@color/primary" android:gravity="center" android:background="@drawable/apple_btn_secondary" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_soft" android:layout_marginTop="12dp" />
+</LinearLayout>

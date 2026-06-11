@@ -55,16 +55,17 @@ class CartFragment : Fragment() {
                 return@setOnClickListener
             }
             val items = cartVM.getOrderItems()
-            orderVM.createOrder(items)
+            val note = binding.etNote.text?.toString()?.trim() ?: ""
+            orderVM.createOrder(items, note)
         }
 
-        // 观察下单结果
-        orderVM.createResult.observe(viewLifecycleOwner) { result ->
-            result.onSuccess {
-                Toast.makeText(requireContext(), "下单成功！查看「订单」标签页", Toast.LENGTH_SHORT).show()
-                cartVM.clear()
-            }.onFailure { e ->
-                Toast.makeText(requireContext(), e.message, Toast.LENGTH_SHORT).show()
+        // 观察下单结果（一次性事件，不会重复触发）
+        orderVM.createResult.observe(viewLifecycleOwner) { event ->
+            event.consume()?.let { orderOrNull ->
+                orderOrNull?.let {
+                    Toast.makeText(requireContext(), "下单成功", Toast.LENGTH_SHORT).show()
+                    cartVM.clear()
+                }
             }
         }
     }
@@ -92,9 +93,9 @@ class CartAdapter(
         val tvName: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvCartDishName)
         val tvPrice: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvCartDishPrice)
         val tvQty: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.tvCartQty)
-        val btnMinus: android.widget.Button = view.findViewById(com.example.ordersystem.R.id.btnMinus)
-        val btnPlus: android.widget.Button = view.findViewById(com.example.ordersystem.R.id.btnPlus)
-        val btnRemove: android.widget.Button = view.findViewById(com.example.ordersystem.R.id.btnRemove)
+        val btnMinus: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.btnMinus)
+        val btnPlus: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.btnPlus)
+        val btnRemove: android.widget.TextView = view.findViewById(com.example.ordersystem.R.id.btnRemove)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {

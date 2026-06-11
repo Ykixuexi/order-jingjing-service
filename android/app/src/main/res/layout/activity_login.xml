@@ -4,58 +4,67 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="32dp">
+    android:padding="32dp"
+    android:background="@color/canvas">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="🍽️ 点菜系统"
-        android:textSize="28sp"
+        android:text="云可爱吃饭"
+        android:textSize="40sp"
         android:textStyle="bold"
-        android:textColor="#FF6B35"
-        android:layout_marginBottom="48dp" />
+        android:textColor="@color/ink"
+        android:letterSpacing="-0.02"
+        android:layout_marginBottom="40dp" />
 
-    <com.google.android.material.textfield.TextInputLayout
+    <EditText
+        android:id="@+id/etUsername"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:hint="用户名">
+        android:layout_height="52dp"
+        android:hint="用户名"
+        android:textSize="17sp"
+        android:textColor="@color/ink"
+        android:textColorHint="@color/ink_soft"
+        android:background="@drawable/apple_input_bg"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:inputType="text" />
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etUsername"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="text" />
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <com.google.android.material.textfield.TextInputLayout
+    <EditText
+        android:id="@+id/etPassword"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
+        android:layout_height="52dp"
         android:hint="密码"
-        app:passwordToggleEnabled="true">
+        android:textSize="17sp"
+        android:textColor="@color/ink"
+        android:textColorHint="@color/ink_soft"
+        android:background="@drawable/apple_input_bg"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginBottom="24dp"
+        android:inputType="textPassword" />
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etPassword"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="textPassword" />
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <Button
+    <TextView
         android:id="@+id/btnLogin"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:text="登录"
-        android:textSize="16sp" />
+        android:textSize="17sp"
+        android:textColor="#FFFFFF"
+        android:gravity="center"
+        android:background="@drawable/apple_btn_primary"
+        android:layout_marginBottom="20dp"
+        android:clickable="true"
+        android:focusable="true" />
 
     <TextView
         android:id="@+id/tvGoRegister"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="还没有账号？去注册"
-        android:textColor="#004E89"
-        android:layout_marginTop="16dp"
+        android:text="还没有账号？注册一个"
+        android:textSize="15sp"
+        android:textColor="@color/primary"
         android:clickable="true"
         android:focusable="true" />
 
@@ -63,10 +72,10 @@
         android:id="@+id/tvServerSettings"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="⚙️ 服务器设置"
-        android:textColor="#999"
+        android:text="服务器设置"
         android:textSize="12sp"
-        android:layout_marginTop="12dp"
+        android:textColor="@color/ink_soft"
+        android:layout_marginTop="16dp"
         android:clickable="true"
         android:focusable="true" />
 </LinearLayout>

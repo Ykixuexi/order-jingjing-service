@@ -4,13 +4,14 @@
     <!-- 网络权限 -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- 允许明文 HTTP（开发环境访问本地/Railway 后端） -->
     <application
         android:name=".OrderApp"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
-        android:label="点菜系统"
+        android:label="云可爱吃饭"
         android:supportsRtl="true"
         android:theme="@style/Theme.OrderSystem"
         android:usesCleartextTraffic="true">
@@ -39,5 +40,8 @@
 
         <!-- 厨师主界面 -->
         <activity android:name=".ui.chef.ChefMainActivity" />
+
+        <!-- 后台 WebSocket 服务 -->
+        <service android:name=".service.WebSocketService" android:foregroundServiceType="dataSync" />
     </application>
 </manifest>

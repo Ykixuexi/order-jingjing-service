@@ -14,7 +14,7 @@
             android:id="@+id/tvNoOrders"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="暂无订单 📋"
+            android:text="还没有订单"
             android:textSize="18sp"
             android:gravity="center"
             android:layout_marginTop="48dp"

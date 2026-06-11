@@ -9,13 +9,13 @@ const Order = {
    * @param {number} totalPrice
    * @returns {object} 插入结果
    */
-  async create(userId, items, totalPrice) {
+  async create(userId, items, totalPrice, note = '') {
     const pool = await getMysqlPool();
     const [result] = await pool.execute(
-      `INSERT INTO orders (user_id, items, total_price, status) VALUES (?, ?, ?, 'pending')`,
-      [userId, JSON.stringify(items), totalPrice]
+      `INSERT INTO orders (user_id, items, total_price, status, note) VALUES (?, ?, ?, 'pending', ?)`,
+      [userId, JSON.stringify(items), totalPrice, note]
     );
-    return { id: result.insertId, userId, items, totalPrice, status: 'pending' };
+    return { id: result.insertId, userId, items, totalPrice, status: 'pending', note };
   },
 
   /**
@@ -81,6 +81,7 @@ function parseOrder(row) {
     items: typeof row.items === 'string' ? JSON.parse(row.items) : row.items,
     totalPrice: parseFloat(row.total_price),
     status: row.status,
+    note: row.note || '',
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

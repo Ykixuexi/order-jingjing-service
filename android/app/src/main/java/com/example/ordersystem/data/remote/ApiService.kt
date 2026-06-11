@@ -29,14 +29,18 @@ interface ApiService {
 
     /** 新增菜品（厨师） */
     @POST("api/dishes")
-    suspend fun createDish(@Body body: Map<String, Any>): Response<ApiResponse<DishDto>>
+    suspend fun createDish(@Body body: CreateDishRequest): Response<ApiResponse<DishDto>>
 
     /** 编辑菜品（厨师） */
     @PUT("api/dishes/{id}")
     suspend fun updateDish(
         @Path("id") id: String,
-        @Body body: Map<String, Any>
+        @Body body: UpdateDishRequest
     ): Response<ApiResponse<DishDto>>
+
+    /** 上传图片 */
+    @POST("api/upload")
+    suspend fun uploadImage(@Body body: ImageUploadRequest): Response<ApiResponse<ImageUploadResponse>>
 
     /** 上架/下架切换（厨师） */
     @PATCH("api/dishes/{id}/toggle")

@@ -58,7 +58,8 @@ data class OrderItemDto(
 
 /** 下单请求 */
 data class CreateOrderRequest(
-    val items: List<OrderItemRequest>
+    val items: List<OrderItemRequest>,
+    val note: String = ""
 )
 
 data class OrderItemRequest(
@@ -72,9 +73,36 @@ data class OrderDto(
     val userId: Int,
     val items: List<OrderItemDto>,
     val totalPrice: Double,
-    val status: String,         // "pending" | "completed"
+    val status: String,
+    val note: String = "",
     val createdAt: String,
     val updatedAt: String?
+)
+
+/** 新增/编辑菜品请求 */
+data class CreateDishRequest(
+    val name: String,
+    val price: Double,
+    val image: String = "",
+    val description: String = ""
+)
+
+data class UpdateDishRequest(
+    val name: String,
+    val price: Double,
+    val image: String = "",
+    val description: String = "",
+    val available: Boolean = true
+)
+
+/** 图片上传请求 */
+data class ImageUploadRequest(
+    val image: String  // base64
+)
+
+/** 图片上传返回 */
+data class ImageUploadResponse(
+    val url: String
 )
 
 /** 更新订单状态 */

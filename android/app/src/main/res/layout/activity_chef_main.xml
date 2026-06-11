@@ -9,10 +9,11 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="#004E89"
-        android:theme="@style/ThemeOverlay.MaterialComponents.Dark"
-        app:title="👨‍🍳 厨师管理"
-        app:menu="@menu/chef_menu" />
+        android:background="@color/canvas_parchment"
+        app:title="晶晶爱做饭"
+        app:titleTextColor="@color/ink"
+        app:menu="@menu/chef_menu"
+        android:elevation="0dp" />
 
     <FrameLayout
         android:id="@+id/fragmentContainer"
@@ -23,6 +24,10 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:menu="@menu/chef_bottom_nav" />
+        android:layout_height="56dp"
+        android:background="@color/canvas_parchment"
+        app:menu="@menu/chef_bottom_nav"
+        app:itemIconTint="@color/primary"
+        app:itemTextColor="@color/primary"
+        android:elevation="0dp" />
 </LinearLayout>

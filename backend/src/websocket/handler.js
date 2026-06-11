@@ -1,15 +1,12 @@
-// WebSocket 连接管理 + 实时通知
+// WebSocket 双向连接管理
 const WebSocket = require('ws');
+const jwt = require('jsonwebtoken');
+const env = require('../config/env');
 
-// 存储所有已认证的厨师 WebSocket 连接
-// Map<ws, { userId, username }>
+// chefClients: 厨师连接  |  customerClients: 顾客连接 (key=userId)
 const chefClients = new Map();
+const customerClients = new Map();
 
-/**
- * 将 WebSocket 升级请求挂到 HTTP Server 上
- * 消息格式: JSON { type: "auth", token: "..." }
- * 厨师端连接后需发送 auth 消息验证身份
- */
 function setupWebSocket(server) {
   const wss = new WebSocket.Server({ server, path: '/ws' });
 
@@ -23,22 +20,20 @@ function setupWebSocket(server) {
       try {
         const msg = JSON.parse(raw.toString());
 
-        // 认证消息
         if (msg.type === 'auth') {
-          const jwt = require('jsonwebtoken');
-          const env = require('../config/env');
           try {
             const decoded = jwt.verify(msg.token, env.JWT_SECRET);
-            if (decoded.role !== 'chef') {
-              ws.send(JSON.stringify({ type: 'error', message: '仅厨师可连接 WebSocket' }));
-              ws.close();
-              return;
-            }
             authenticated = true;
-            userInfo = { id: decoded.id, username: decoded.username };
-            chefClients.set(ws, userInfo);
-            ws.send(JSON.stringify({ type: 'auth_ok', message: '认证成功，等待新订单...' }));
-            console.log(`✅ 厨师 ${userInfo.username} WebSocket 已认证`);
+            userInfo = { id: decoded.id, username: decoded.username, role: decoded.role };
+
+            if (decoded.role === 'chef') {
+              chefClients.set(ws, userInfo);
+            } else {
+              customerClients.set(decoded.id, ws);
+            }
+
+            ws.send(JSON.stringify({ type: 'auth_ok', message: '连接成功' }));
+            console.log(`✅ ${decoded.role} ${userInfo.username} WebSocket 已认证`);
           } catch (err) {
             ws.send(JSON.stringify({ type: 'error', message: 'Token 无效' }));
             ws.close();
@@ -46,26 +41,23 @@ function setupWebSocket(server) {
           return;
         }
 
-        // 其他消息忽略（或可扩展心跳）
         if (msg.type === 'ping') {
           ws.send(JSON.stringify({ type: 'pong' }));
         }
-      } catch (_) {
-        // 非 JSON 消息忽略
-      }
+      } catch (_) {}
     });
 
     ws.on('close', () => {
       chefClients.delete(ws);
+      if (userInfo) customerClients.delete(userInfo.id);
       console.log(`🔌 WebSocket 断开: ${userInfo?.username || '未认证'}`);
     });
 
     ws.on('error', (err) => {
-      console.error('WebSocket 错误:', err.message);
       chefClients.delete(ws);
+      if (userInfo) customerClients.delete(userInfo.id);
     });
 
-    // 10 秒内未认证则断开
     setTimeout(() => {
       if (!authenticated) {
         ws.send(JSON.stringify({ type: 'error', message: '认证超时' }));
@@ -78,32 +70,24 @@ function setupWebSocket(server) {
   return wss;
 }
 
-/**
- * 广播新订单给所有已连接的厨师
- * @param {object} order 订单对象
- */
 function broadcastNewOrder(order) {
-  const payload = JSON.stringify({
-    type: 'new_order',
-    message: `🔔 新订单 #${order.id} — ¥${order.totalPrice}`,
-    order,
-  });
-
+  const payload = JSON.stringify({ type: 'new_order', message: `新订单 #${order.id} — ¥${order.totalPrice}`, order });
   let sent = 0;
   for (const [ws] of chefClients) {
-    if (ws.readyState === WebSocket.OPEN) {
-      ws.send(payload);
-      sent++;
-    }
+    if (ws.readyState === WebSocket.OPEN) { ws.send(payload); sent++; }
   }
-  console.log(`📢 新订单 #${order.id} 已推送给 ${sent} 位厨师`);
+  console.log(`📢 新订单 #${order.id} → ${sent} 位厨师`);
 }
 
-/**
- * 获取当前在线厨师数
- */
-function getOnlineChefCount() {
-  return chefClients.size;
+function broadcastOrderStatus(order, targetUserId) {
+  const payload = JSON.stringify({ type: 'order_updated', message: `订单 #${order.id} ${order.status === 'completed' ? '已完成' : '已更新'}`, order });
+  // 仅通知顾客，不通知厨师（厨师自己操作的）
+  const customerWs = customerClients.get(targetUserId);
+  if (customerWs && customerWs.readyState === WebSocket.OPEN) {
+    customerWs.send(payload);
+  }
 }
 
-module.exports = { setupWebSocket, broadcastNewOrder, getOnlineChefCount };
+function getOnlineChefCount() { return chefClients.size; }
+
+module.exports = { setupWebSocket, broadcastNewOrder, broadcastOrderStatus, getOnlineChefCount };

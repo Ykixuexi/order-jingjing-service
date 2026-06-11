@@ -1,5 +1,6 @@
 package com.example.ordersystem.ui.customer
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -82,7 +83,10 @@ class OrderAdapter : androidx.recyclerview.widget.RecyclerView.Adapter<OrderAdap
     override fun onBindViewHolder(holder: VH, position: Int) {
         val order = items[position]
         holder.tvOrderId.text = "订单 #${order.id}"
-        holder.tvStatus.text = if (order.status == "pending") "⏳ 待处理" else "✅ 已完成"
+        holder.tvStatus.text = if (order.status == "pending") "待处理" else "已完成"
+        holder.tvStatus.setTextColor(
+            if (order.status == "pending") Color.parseColor("#FF6B35") else Color.parseColor("#2E7D32")
+        )
         holder.tvItems.text = order.items.joinToString(", ") { "${it.name}×${it.quantity}" }
         holder.tvTotal.text = "¥${order.totalPrice}"
     }

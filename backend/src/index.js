@@ -21,7 +21,7 @@ const { router: orderRoutes } = require('./routes/orders');
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));  // 支持 base64 图片上传
 
 // 健康检查
 app.get('/api/health', (_req, res) => {
@@ -34,6 +34,30 @@ app.get('/api/health', (_req, res) => {
       chefOnline: require('./websocket/handler').getOnlineChefCount(),
     },
   });
+});
+
+// 图片上传 + 静态文件服务
+const path = require('path');
+const fs = require('fs');
+const uploadsDir = path.join(__dirname, '..', 'uploads');
+if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir);
+app.use('/uploads', express.static(uploadsDir));
+
+app.post('/api/upload', (req, res) => {
+  try {
+    const { image } = req.body;
+    if (!image) return res.json({ code: -1, message: '缺少图片数据', data: null });
+    // base64 → 文件
+    const matches = image.match(/^data:image\/(\w+);base64,(.+)$/);
+    const ext = matches ? matches[1] : 'jpg';
+    const data = matches ? matches[2] : image;
+    const filename = `${Date.now()}.${ext}`;
+    fs.writeFileSync(path.join(uploadsDir, filename), Buffer.from(data, 'base64'));
+    const url = `/uploads/${filename}`;
+    res.json({ code: 0, message: 'ok', data: { url } });
+  } catch (e) {
+    res.json({ code: -1, message: e.message, data: null });
+  }
 });
 
 // 挂载路由
@@ -56,8 +80,8 @@ const server = http.createServer(app);
 setupWebSocket(server);
 
 // 将广播函数注入订单路由
-const { broadcastNewOrder } = require('./websocket/handler');
-setBroadcast(broadcastNewOrder);
+const { broadcastNewOrder, broadcastOrderStatus } = require('./websocket/handler');
+setBroadcast(broadcastNewOrder, broadcastOrderStatus);
 
 // ============ 启动 ============
 async function start() {

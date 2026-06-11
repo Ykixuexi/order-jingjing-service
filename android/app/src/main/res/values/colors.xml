@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Apple Action Blue — 唯一交互色 -->
+    <color name="primary">#0066CC</color>
+    <color name="primary_focus">#0071E3</color>
+    <color name="primary_on_dark">#2997FF</color>
+
+    <!-- 表面 -->
+    <color name="canvas">#FFFFFF</color>
+    <color name="canvas_parchment">#F5F5F7</color>
+    <color name="surface_pearl">#FAFAFC</color>
+    <color name="surface_dark">#272729</color>
+
+    <!-- 文字 -->
+    <color name="ink">#1D1D1F</color>
+    <color name="ink_muted">#333333</color>
+    <color name="ink_soft">#7A7A7A</color>
+    <color name="text_on_dark">#FFFFFF</color>
+
+    <!-- 分割线 -->
+    <color name="divider_soft">#F0F0F0</color>
+    <color name="hairline">#E0E0E0</color>
+
+    <!-- 语义色 -->
+    <color name="success">#34C759</color>
+    <color name="warning">#FF9500</color>
+    <color name="error">#FF3B30</color>
+</resources>

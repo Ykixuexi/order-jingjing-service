@@ -3,6 +3,7 @@ package com.example.ordersystem
 import android.app.Application
 import com.example.ordersystem.data.remote.ServerConfig
 import com.example.ordersystem.data.repository.AuthRepository
+import com.example.ordersystem.util.NotificationHelper
 
 /**
  * Application — App 启动时初始化
@@ -19,5 +20,6 @@ class OrderApp : Application() {
         authRepository = AuthRepository(this)
         // 3. 恢复已保存的 token
         authRepository.restoreToken()
+        NotificationHelper.init(this)
     }
 }

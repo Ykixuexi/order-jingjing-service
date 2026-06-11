@@ -20,12 +20,12 @@ class OrderRepository(private val orderDao: OrderDao) {
     /**
      * 顾客下单
      */
-    suspend fun createOrder(items: List<Pair<String, Int>>): Result<OrderDto> {
+    suspend fun createOrder(items: List<Pair<String, Int>>, note: String = ""): Result<OrderDto> {
         return try {
             val orderItems = items.map { (dishId, qty) ->
                 OrderItemRequest(dishId, qty)
             }
-            val response = api.createOrder(CreateOrderRequest(orderItems))
+            val response = api.createOrder(CreateOrderRequest(orderItems, note))
             if (response.isSuccessful && response.body()?.code == 0) {
                 val order = response.body()!!.data!!
                 // 缓存到本地

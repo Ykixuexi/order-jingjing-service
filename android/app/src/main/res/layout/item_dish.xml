@@ -1,17 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    app:cardElevation="2dp"
-    app:cardCornerRadius="8dp">
+    android:orientation="vertical"
+    android:background="@color/canvas"
+    android:paddingBottom="0dp">
+
+    <ImageView
+        android:id="@+id/ivDishImage"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:background="@color/canvas_parchment" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp">
+        android:padding="17dp"
+        android:gravity="center_vertical">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -23,37 +30,51 @@
                 android:id="@+id/tvDishName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="菜品名"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink"
+                android:letterSpacing="-0.02" />
 
             <TextView
                 android:id="@+id/tvDishDesc"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="简介"
-                android:textSize="12sp"
-                android:textColor="#666"
-                android:maxLines="2"
-                android:ellipsize="end" />
+                android:textSize="14sp"
+                android:textColor="@color/ink_soft"
+                android:layout_marginTop="4dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
             <TextView
                 android:id="@+id/tvDishPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="¥0.00"
-                android:textSize="16sp"
-                android:textColor="#FF6B35"
-                android:textStyle="bold"
-                android:layout_marginTop="4dp" />
-        </LinearLayout>
+                android:textSize="17sp"
+                android:textColor="@color/ink"
+                android:layout_marginEnd="12dp" />
 
-        <Button
-            android:id="@+id/btnAddToCart"
-            android:layout_width="80dp"
-            android:layout_height="36dp"
-            android:text="+ 加入"
-            android:textSize="12sp"
-            android:layout_gravity="center_vertical" />
+            <TextView
+                android:id="@+id/btnAddToCart"
+                android:layout_width="56dp"
+                android:layout_height="44dp"
+                android:text="加入"
+                android:textSize="14sp"
+                android:textColor="@color/primary"
+                android:gravity="center"
+                android:background="@drawable/apple_btn_secondary"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider_soft" />
+</LinearLayout>

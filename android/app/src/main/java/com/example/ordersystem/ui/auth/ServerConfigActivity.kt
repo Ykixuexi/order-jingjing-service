@@ -51,7 +51,7 @@ class ServerConfigActivity : AppCompatActivity() {
             ServerConfig.save(this, url)
             RetrofitClient.rebuild()
 
-            Toast.makeText(this, "✅ 服务器地址已保存", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "服务器地址已保存", Toast.LENGTH_SHORT).show()
 
             // 返回来源页
             val fromSettings = intent.getBooleanExtra("from_settings", false)
@@ -70,7 +70,7 @@ class ServerConfigActivity : AppCompatActivity() {
      */
     private fun testConnection(inputUrl: String) {
         testJob?.cancel()
-        binding.tvStatus.text = "⏳ 正在测试连接..."
+        binding.tvStatus.text = "正在测试连接..."
         binding.tvStatus.setTextColor(Color.GRAY)
         binding.btnTestConnection.isEnabled = false
 
@@ -92,7 +92,7 @@ class ServerConfigActivity : AppCompatActivity() {
 
                 withContext(Dispatchers.Main) {
                     if (code == 200 && body.contains("\"code\":0")) {
-                        binding.tvStatus.text = "✅ 连接成功！服务器运行正常"
+                        binding.tvStatus.text = "连接成功！服务器运行正常"
                         binding.tvStatus.setTextColor(Color.parseColor("#4CAF50"))
                     } else {
                         binding.tvStatus.text = "⚠️ 服务器返回异常 (HTTP $code)"
@@ -101,7 +101,7 @@ class ServerConfigActivity : AppCompatActivity() {
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    binding.tvStatus.text = "❌ 连接失败: ${e.message}"
+                    binding.tvStatus.text = "连接失败: ${e.message}"
                     binding.tvStatus.setTextColor(Color.RED)
                 }
             } finally {
