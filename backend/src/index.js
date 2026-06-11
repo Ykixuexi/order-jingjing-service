@@ -88,6 +88,14 @@ async function start() {
   // 初始化所有数据库连接
   await initAllDatabases();
 
+  // 自动创建厨师账号（如果不存在）
+  const User = require('./models/User');
+  const existingChef = await User.findByUsername(env.CHEF_USERNAME);
+  if (!existingChef) {
+    await User.create(env.CHEF_USERNAME, env.CHEF_PASSWORD, 'chef');
+    console.log(`👨‍🍳 厨师账号已创建: ${env.CHEF_USERNAME}`);
+  }
+
   server.listen(env.PORT, () => {
     console.log('═══════════════════════════════════════');
     console.log(`🍽️  点菜系统后端已启动`);
